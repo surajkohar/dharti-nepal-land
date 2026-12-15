@@ -1,0 +1,2 @@
+import type {AreaConversion} from '../types';
+export function convertArea(areaInSquareMeters:number):AreaConversion {const squareMeters=Math.max(0,areaInSquareMeters),squareFeet=squareMeters/0.09290304,totalDhur=squareFeet/182.25;let bigha=Math.floor(totalDhur/400),kattha=Math.floor(totalDhur%400/20),dhur=Math.round((totalDhur-bigha*400-kattha*20)*100)/100;if(dhur>=20){dhur=0;kattha++;if(kattha>=20){kattha=0;bigha++}}return {bigha,kattha,dhur,totalBigha:totalDhur/400,totalKattha:totalDhur/20,totalDhur,squareFeet,squareMeters}}
